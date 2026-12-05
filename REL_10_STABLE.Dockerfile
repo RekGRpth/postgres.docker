@@ -106,13 +106,13 @@ RUN set -eux; \
     cd "$HOME/src"; \
     git clone -b main https://github.com/RekGRpth/pgtap.git; \
     git clone -b master https://github.com/RekGRpth/htmldoc.git; \
-    git clone -b master https://github.com/RekGRpth/mupdf.git; \
+#    git clone -b master https://github.com/RekGRpth/mupdf.git; \
     git clone -b master https://github.com/RekGRpth/mustach.git; \
     git clone -b master https://github.com/RekGRpth/pg_curl.git --recursive; \
     git clone -b master https://github.com/RekGRpth/pg_htmldoc.git --recursive; \
     git clone -b master https://github.com/RekGRpth/pg_jobmon.git; \
     git clone -b master https://github.com/RekGRpth/pgjwt.git; \
-    git clone -b master https://github.com/RekGRpth/pg_mupdf.git; \
+#    git clone -b master https://github.com/RekGRpth/pg_mupdf.git; \
     git clone -b master https://github.com/RekGRpth/pg_mustach.git --recursive; \
     git clone -b master https://github.com/RekGRpth/pg_qualstats.git; \
     git clone -b master https://github.com/RekGRpth/pg_ssl.git; \
@@ -139,10 +139,10 @@ RUN set -eux; \
     make -j"$(nproc)" install; \
     cd "$HOME/src/mustach"; \
     make -j"$(nproc)" libs=single install; \
-    cd "$HOME/src/mupdf"; \
-    git -c url.https://github.com/ArtifexSoftware/.insteadOf=https://github.com/RekGRpth/ submodule update --init --depth 1 thirdparty/extract thirdparty/gumbo-parser thirdparty/lcms2; \
-    touch thirdparty/extract/src/*_template.c thirdparty/extract/src/*_template.h; \
-    make -j"$(nproc)" build=release shared=yes mujs=no USE_CMARK_GFM=no USE_SYSTEM_GUMBO=no USE_SYSTEM_LIBS=yes XCFLAGS=-DFZ_ENABLE_MD=0 install-libs; \
+#    cd "$HOME/src/mupdf"; \
+#    git -c url.https://github.com/ArtifexSoftware/.insteadOf=https://github.com/RekGRpth/ submodule update --init --depth 1 thirdparty/extract thirdparty/gumbo-parser thirdparty/lcms2; \
+#    touch thirdparty/extract/src/*_template.c thirdparty/extract/src/*_template.h; \
+#    make -j"$(nproc)" build=release shared=yes mujs=no USE_CMARK_GFM=no USE_SYSTEM_GUMBO=no USE_SYSTEM_LIBS=yes XCFLAGS=-DFZ_ENABLE_MD=0 install-libs; \
     cd "$HOME/src/postgres"; \
     ./configure \
         CFLAGS="-fno-omit-frame-pointer -Werror=implicit-function-declaration -Werror=incompatible-pointer-types" \
