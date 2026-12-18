@@ -201,6 +201,7 @@ RUN set -eux; \
     make -j"$(nproc)" -C contrib install; \
     make -j"$(nproc)" submake-libpq submake-libpgport submake-libpgfeutils install; \
     cd "$HOME/src/postgis"; \
+    sed -i 's/\bGEOS_VORONOI_PRESERVE_ORDER\b/2/' postgis/lwgeom_window.c; \
     ./autogen.sh; \
     ./configure; \
     make -j"$(nproc)" USE_PGXS=1; \
